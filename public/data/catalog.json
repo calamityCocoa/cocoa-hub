@@ -1,0 +1,286 @@
+{
+ "criteria": [
+  {
+   "key": "extra_slot",
+   "label": "Uses an extra slot",
+   "hint": "Adds a character or costume instead of replacing one"
+  },
+  {
+   "key": "looks_official",
+   "label": "Looks part of the game",
+   "hint": "Portraits and model in the game's own style"
+  },
+  {
+   "key": "title",
+   "label": "Title matches the game",
+   "hint": "Name and costume title like the official ones (e.g. Rosalina / Yukata)"
+  },
+  {
+   "key": "voice",
+   "label": "Voice lines",
+   "hint": "Plays proper voice lines in menus and races"
+  },
+  {
+   "key": "minimap",
+   "label": "Minimap icon",
+   "hint": "Shows on the minimap with a correct icon"
+  },
+  {
+   "key": "results_icon",
+   "label": "Results icon",
+   "hint": "Final results of each race show an icon matching the official ones"
+  },
+  {
+   "key": "results_name",
+   "label": "Results name",
+   "hint": "Final results show the proper name"
+  },
+  {
+   "key": "sort_order",
+   "label": "Sort order",
+   "hint": "In the right place when sorting characters in the game"
+  },
+  {
+   "key": "hardware",
+   "label": "Works on real hardware",
+   "hint": "Tested on a Switch 2, not only an emulator"
+  },
+  {
+   "key": "clipping",
+   "label": "Minimal clipping",
+   "hint": "Little to no clipping in menus and races"
+  }
+ ],
+ "mods": [
+  {
+   "id": "yukata-rosalina",
+   "name": "Yukata Rosalina",
+   "author": "Sombra395",
+   "author_url": "https://gamebanana.com/members/2401371",
+   "source": "https://gamebanana.com/mods/743727",
+   "image": "https://images.gamebanana.com/img/ss/mods/530-90_6b01ceb93c2c1.jpg",
+   "kind": "Costume",
+   "replaces": "Rosalina (Aero costume)",
+   "game": "1.8.0",
+   "loader": "nx2-flow",
+   "checks": {
+    "extra_slot": false,
+    "looks_official": null,
+    "title": false,
+    "voice": true,
+    "minimap": false,
+    "results_icon": false,
+    "results_name": false,
+    "sort_order": null,
+    "hardware": true,
+    "clipping": null
+   },
+   "notes": "Goes over Aero, so it can't pass (no extra slot); use the Extra Slot version. Model and textures fine on hardware. Size table needs entries for the bigger files (the hub's mod manager writes them). The mod's English text file has broken tags; the manager rebuilds text cleanly.",
+   "checked_on": "2026-12-09",
+   "license": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "redistribute": "ask",
+    "checked": "2026-12-09"
+   },
+   "downloads": [
+    {
+     "name": "yukata_rosalina_boo.zip",
+     "size": 991738,
+     "url": "https://gamebanana.com/dl/1898598",
+     "note": ""
+    },
+    {
+     "name": "yukata_rosalina_luma.zip",
+     "size": 998126,
+     "url": "https://gamebanana.com/dl/1898601",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "yukata-slot",
+   "name": "Yukata Rosalina, extra slot",
+   "author": "CalamityCocoa (model by Sombra395)",
+   "author_url": "",
+   "source": "https://gamebanana.com/mods/743727",
+   "image": "/img/yukata-portrait.png",
+   "kind": "Extra slot",
+   "replaces": "Rosalina in a yukata as a new costume, Aero stays",
+   "game": "1.8.0",
+   "loader": "nx2-flow",
+   "checks": {
+    "extra_slot": true,
+    "looks_official": true,
+    "title": true,
+    "voice": true,
+    "minimap": true,
+    "results_icon": true,
+    "results_name": true,
+    "sort_order": true,
+    "hardware": true,
+    "clipping": true
+   },
+   "notes": "Data-only extra slot (no code patches), keeps Aero. Rosalina / Yukata naming like the official costumes, portraits in the game's own pose and camera, map icons with the official outline, correct minimap and results icons and name, sorted with Rosalina, voice lines, minimal clipping (selection animation included). Needs the slot's ID in the save (the slot builder adds it). The slot is built from Sombra395's download with the hub's slot builder. Its license asks for permission before sharing, so the ready-made slot isn't offered here yet: the buttons download the original mod.",
+   "checked_on": "2026-12-09",
+   "license": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "redistribute": "ask",
+    "checked": "2026-12-09"
+   },
+   "downloads": [
+    {
+     "name": "yukata_rosalina_boo.zip",
+     "size": 991738,
+     "url": "https://gamebanana.com/dl/1898598",
+     "note": ""
+    },
+    {
+     "name": "yukata_rosalina_luma.zip",
+     "size": 998126,
+     "url": "https://gamebanana.com/dl/1898601",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "diddy-kong",
+   "name": "Diddy Kong",
+   "author": "LaROSAWRLD",
+   "author_url": "https://gamebanana.com/members/3734376",
+   "source": "https://gamebanana.com/mods/737340",
+   "image": "https://images.gamebanana.com/img/ss/mods/530-90_6aeeb8315c1f8.jpg",
+   "kind": "Character",
+   "replaces": "Sidestepper",
+   "game": "1.8.0",
+   "loader": "nx2-flow",
+   "checks": {
+    "extra_slot": false,
+    "looks_official": null,
+    "title": null,
+    "voice": null,
+    "minimap": null,
+    "results_icon": null,
+    "results_name": null,
+    "sort_order": null,
+    "hardware": true,
+    "clipping": null
+   },
+   "notes": "Invisible on hardware until the size table is raised (model needs at least 1.5x its size). Fine after that, no flicker.",
+   "checked_on": "2026-12-09",
+   "license": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "redistribute": "ask",
+    "checked": "2026-12-09"
+   },
+   "downloads": [
+    {
+     "name": "diddykongmodv2_bc47a.zip",
+     "size": 6485359,
+     "url": "https://gamebanana.com/dl/1880179",
+     "note": ""
+    },
+    {
+     "name": "diddykongmod.zip",
+     "size": 6241575,
+     "url": "https://gamebanana.com/dl/1879899",
+     "note": ""
+    },
+    {
+     "name": "diddyanddixienames.zip",
+     "size": 575333,
+     "url": "https://gamebanana.com/dl/1879876",
+     "note": "Has both Diddy Kong and Dixie Kong names."
+    }
+   ]
+  },
+  {
+   "id": "fury-bowser",
+   "name": "Fury Bowser",
+   "author": "The_Evil_King_Bowser",
+   "author_url": "https://gamebanana.com/members/2098623",
+   "source": "https://gamebanana.com/mods/736488",
+   "image": "https://images.gamebanana.com/img/ss/mods/530-90_6aeed1bec7ad1.jpg",
+   "kind": "Textures",
+   "replaces": "Bowser",
+   "game": "1.8.0",
+   "loader": "nx2-flow",
+   "checks": {
+    "extra_slot": false,
+    "looks_official": null,
+    "title": true,
+    "voice": true,
+    "minimap": null,
+    "results_icon": null,
+    "results_name": null,
+    "sort_order": true,
+    "hardware": true,
+    "clipping": null
+   },
+   "notes": "Texture-only, works as is.",
+   "checked_on": "2026-12-09",
+   "license": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "redistribute": "ask",
+    "checked": "2026-12-09"
+   },
+   "downloads": [
+    {
+     "name": "fury_bowser_b9dd6.zip",
+     "size": 175773,
+     "url": "https://gamebanana.com/dl/1887814",
+     "note": "Main Bowser Replacement"
+    },
+    {
+     "name": "fury_bowser_full_replacement.zip",
+     "size": 1258342,
+     "url": "https://gamebanana.com/dl/1916452",
+     "note": "Full Bowser Replacement"
+    }
+   ]
+  },
+  {
+   "id": "wonder-bowser-jr",
+   "name": "Wonder Bowser Jr.",
+   "author": "The_Evil_King_Bowser",
+   "author_url": "https://gamebanana.com/members/2098623",
+   "source": "https://gamebanana.com/mods/737175",
+   "image": "https://images.gamebanana.com/img/ss/mods/530-90_6aee5d39eb615.jpg",
+   "kind": "Model",
+   "replaces": "Bowser Jr.",
+   "game": "1.8.0",
+   "loader": "nx2-flow",
+   "checks": {
+    "extra_slot": false,
+    "looks_official": null,
+    "title": null,
+    "voice": null,
+    "minimap": null,
+    "results_icon": null,
+    "results_name": null,
+    "sort_order": null,
+    "hardware": false,
+    "clipping": null
+   },
+   "notes": "Crashes on hardware, as a replacement and as an extra slot.",
+   "checked_on": "2026-12-09",
+   "license": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "redistribute": "ask",
+    "checked": "2026-12-09"
+   },
+   "downloads": [
+    {
+     "name": "wonder_bowser_jr_44586.zip",
+     "size": 873292,
+     "url": "https://gamebanana.com/dl/1907928",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

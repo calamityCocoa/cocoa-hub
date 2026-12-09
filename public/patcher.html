@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cocoa's Hub mod patcher</title>
+<meta name="description" content="Drop a Mario Kart World mod in a zip, 7z or rar and get a mod set laid out for the nx2-flow loader on Switch 2, with size-table entries raised. Runs in your browser.">
+<link rel="icon" href="/cocoa-check.svg">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/patcher.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/cocoa-check.svg" alt="" width="30" height="30"><span>Cocoa's Switch 2 Hub</span></a>
+  <nav aria-label="Sections">
+    <a href="/#online">Online</a>
+    <a href="/#mods">Mods</a>
+    <a href="/patcher" aria-current="page">Patcher</a>
+    <a href="/#guide">Guide</a>
+  </nav>
+</header>
+<main class="band">
+  <div class="wrap">
+    <h1>Mod patcher</h1>
+    <p class="lead">Drop Mario Kart World mods as zip, 7z or rar files, or as folders. The patcher finds the game files wherever they are inside, merges them into one nx2-flow mod set and gives you a zip to copy to your SD card. Nothing is uploaded: it all runs on this page.</p>
+    <div class="pt">
+      <div class="pt-in">
+        <label class="drop" id="drop" for="pick">
+          <b>Drop mods here</b>
+          <span>or click to choose zip, 7z, rar or tar files</span>
+          <input type="file" id="pick" multiple accept=".zip,.7z,.rar,.tar,.gz,.tgz,application/zip">
+        </label>
+        <p class="small mute">Got a folder instead? <label class="linkish" for="pick-dir">Choose a folder</label><input type="file" id="pick-dir" webkitdirectory hidden></p>
+        <div id="sources"></div>
+        <div class="panel opts">
+          <label for="setname"><b>Mod set name</b></label>
+          <input id="setname" type="text" value="FuryBowser" spellcheck="false" autocomplete="off" maxlength="40">
+          <p class="small mute">Letters, numbers, - and _. You'll put this name in game.cfg.</p>
+          <label for="rstb"><b>Size table</b> <span class="mute">(optional)</span></label>
+          <input id="rstb" type="file" accept=".zs,.rsizetable">
+          <p class="small mute">Your game's <code>System/Resource/ResourceSizeTable.Product.180.Nin_Ounce_NVN2.rsizetable.zs</code>, from your own dump. With it, the patcher raises entries for models and textures bigger than the game expects, the most common reason a mod shows up invisible on a console. A mod that brings its own table is used instead.</p>
+        </div>
+      </div>
+      <aside class="pt-out" aria-live="polite">
+        <div class="panel">
+          <p class="example" id="example">Example: this is what the patcher shows for the Fury Bowser mod. Drop your own mod to start.</p>
+          <h2 id="out-title">FuryBowser</h2>
+          <p class="small mute" id="out-sum">12 files</p>
+          <div class="tree" id="out-tree"></div>
+          <ul class="cover" id="cover"></ul>
+          <ul class="notes-list" id="notes"></ul>
+          <button class="btn" id="download" type="button" disabled>Download the mod set</button>
+          <p class="small mute" id="out-hint">Unzip it at the root of your SD card, or upload the nx2-flow folder over FTP, then set <code id="cfg-line">modset=FuryBowser</code> in game.cfg.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <p>Archive reading by libarchive.js, zip writing by fflate, zstd reading by fzstd: all MIT licensed.</p>
+    <p><a href="/">Back to the hub</a></p>
+  </div>
+</footer>
+<script src="/vendor/fflate.js"></script>
+<script src="/vendor/fzstd.js"></script>
+<script src="/js/patcher-core.js"></script>
+<script src="/js/patcher.js"></script>
+</body>
+</html>

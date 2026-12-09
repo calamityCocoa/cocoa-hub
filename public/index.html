@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cocoa's Switch 2 Hub</title>
+<meta name="description" content="Who's playing Mario Kart World online on homebrew Switch 2 consoles right now, how to join a community server, and mods tested on real hardware that pass the Cocoa Check.">
+<link rel="icon" href="/cocoa-check.svg">
+<link rel="preload" href="/fonts/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/cocoa-check.svg" alt="" width="30" height="30"><span>Cocoa's Switch 2 Hub</span></a>
+  <nav aria-label="Sections">
+    <a href="#online">Online</a>
+    <a href="#mods">Mods</a>
+    <a href="/patcher">Patcher</a>
+    <a href="#guide">Guide</a>
+    <a href="#manager" id="nav-manager" hidden>Manager</a>
+  </nav>
+</header>
+
+<main>
+  <section class="band" id="online">
+    <div class="wrap intro">
+      <div>
+        <h1>Mario Kart World online, on real Switch 2 consoles</h1>
+        <p class="lead">Community servers bring online races back to homebrew consoles. See who's on the grid, join from your Switch 2, and pick mods that were tested on the real thing.</p>
+      </div>
+      <div>
+        <div class="figs">
+          <div class="fig-n live"><b id="f-racing">0</b><span>in Mario Kart World</span></div>
+          <div class="fig-n"><b id="f-search">0</b><span>looking for a race</span></div>
+          <div class="fig-n"><b id="f-all">0</b><span>on the server</span></div>
+        </div>
+        <p class="status"><span class="dot" id="f-dot"></span><span id="f-status">Checking Raiders…</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band track" aria-labelledby="grid-title">
+    <div class="wrap">
+      <div class="track-head">
+        <h2 id="grid-title">Starting grid</h2>
+        <p id="grid-caption">A Mario Kart World room holds 24 racers.</p>
+      </div>
+      <div class="grid24" id="grid24" role="list"></div>
+      <div class="grid-foot">
+        <span><span class="key taken"></span>Racing now</span>
+        <span><span class="key looking"></span>Looking for a race</span>
+        <span><span class="key"></span>Open place</span>
+      </div>
+      <div class="announce" id="announce" hidden></div>
+    </div>
+  </section>
+
+  <section class="band" id="servers">
+    <div class="wrap cols">
+      <div>
+        <h2>Join Raiders from your console</h2>
+        <p class="mute" id="srv-sub">Raiders runs Reservoir, the server side of Droplet.</p>
+        <ol class="steps">
+          <li>Install the Droplet console loader (see the project on the right).</li>
+          <li>In nup-loader, highlight Mario Kart World and press R.</li>
+          <li>Choose Dowse and enter <code id="srv-addr">raiders.summitrays.org:8445</code></li>
+          <li>Check the watermark it shows matches this one before you connect:<code class="wm" id="srv-wm">loading…</code></li>
+        </ol>
+        <div class="scroll"><table id="games"><thead><tr><th>Game</th><th class="n">Online</th><th class="n">Looking</th><th class="n">Rooms</th><th class="n">Room size</th></tr></thead><tbody></tbody></table></div>
+        <p class="small mute mt"><a href="https://raiders.summitrays.org/" rel="noopener">Open the Raiders status page</a></p>
+      </div>
+      <div class="panel" id="project">
+        <h2>Droplet console flow</h2>
+        <p class="flag">In testing. Builds aren't out yet.</p>
+        <p>Droplet's console-flow branch is a loader for kaiHEN that brings online play to real Switch 2 consoles. It needs the Okaihen fork. DRM checks are planned so it can't be used to play pirated games.</p>
+        <h3>Latest changes</h3>
+        <ul class="commits" id="commits"><li><time>…</time><span class="mute">Loading from GitLab</span></li></ul>
+        <a class="btn quiet" href="https://gitlab.com/seighttt/droplet/-/tree/console-flow" rel="noopener">View the project on GitLab</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band select" id="mods">
+    <div class="wrap">
+      <div class="select-head">
+        <div>
+          <h2>Cocoa Checked mods</h2>
+          <p class="lead">CalamityCocoa's seal for mods that feel like they shipped with the game: an extra slot, official-looking portraits and name, map and results icons, voice lines, the right sort order and little clipping, all confirmed on a real Switch 2.</p>
+        </div>
+        <p class="small">Mario Kart World 1.8.0 with nx2-flow</p>
+      </div>
+      <div class="chooser">
+        <div class="roster" id="roster" role="group" aria-label="Mods"></div>
+        <article class="detail" id="detail" aria-live="polite"></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="patcher">
+    <div class="wrap cols">
+      <div>
+        <h2>Turn any mod download into an nx2-flow mod set</h2>
+        <p>Mods come packed every which way: a romfs folder, a title ID folder, readmes and previews mixed in. Drop the zip, 7z or rar into the patcher and it finds the game files, lays them out for nx2-flow, raises size-table entries if you add your table, and tells you what the mod replaces.</p>
+        <p class="mute small">Everything happens in your browser. Your files aren't uploaded anywhere.</p>
+        <a class="btn" href="/patcher">Open the patcher</a>
+      </div>
+      <div class="before-after" aria-hidden="true">
+<div class="tree">FURY BOWSER/
+  <span class="x">INSTALL.txt</span>
+  <span class="x">mod-info.json</span>
+  romfs/
+    Layout/ 7 files
+    Tex/ 5 files</div>
+<div class="arrow">→</div>
+<div class="tree">nx2-flow/
+  0400c3f00006e000/
+    modsets/
+      <span class="g">FuryBowser/</span>
+        Layout/ 7 files
+        Tex/ 5 files</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="guide" data-ruled>
+    <div class="wrap cols prose">
+      <div>
+        <h2>Installing mods with nx2-flow</h2>
+        <ol>
+          <li>Each mod set is a folder in <code>/nx2-flow/0400c3f00006e000/modsets/</code>. Game folders like <code>Model</code> and <code>Tex</code> go straight inside it, with no <code>romfs</code> folder.</li>
+          <li>The loader reads one set, named in <code>game.cfg</code> as <code>modset=Name</code>. To use several mods, merge them into one set: the patcher does this when you drop them in together.</li>
+          <li>After starting the game, the <code>[mods]</code> line in <code>log.txt</code> counts the files laid over the game. If it says 0, the folders are wrong.</li>
+          <li>Delete any empty <code>debug</code> file in that folder. It turns on a long log and makes loading slow.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>When a mod works on PC but not on a console</h2>
+        <ul>
+          <li><b>Size table.</b> The console reserves memory per file from <code>ResourceSizeTable</code>. A model or texture bigger than its entry loads as nothing, so the character is invisible, or the game crashes. Raise the entries with the mod.</li>
+          <li><b>Text.</b> A mod that ships a whole <code>MsgMain.msarc</code> replaces every name in that language, including other mods' names.</li>
+          <li><b>Extra slots.</b> Data-only slots work. The new character also needs its ID added to your save.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="manager" hidden data-ruled>
+    <div class="wrap">
+      <h2>Mod manager</h2>
+      <p class="mute">Only shown on your own computer. Pick mods and send them to the console: they're merged into the Active set, names and size table included. <span id="console-state"></span></p>
+      <div class="mgr-list" id="mgr-list"></div>
+      <p><button class="btn" id="apply" type="button">Send to console</button> <span class="mute" id="apply-state"></span></p>
+      <pre class="log" id="log" hidden></pre>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Made by CalamityCocoa on Discord. Player numbers are mirrored from each server's public status page.</p>
+    <p>Mods are downloaded from their authors' GameBanana pages under their own licenses. <a href="https://github.com/calamityCocoa/cocoa-hub" rel="noopener">Source code</a></p>
+  </div>
+</footer>
+<script src="/js/home.js"></script>
+</body>
+</html>

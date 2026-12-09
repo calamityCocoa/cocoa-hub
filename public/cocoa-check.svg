@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Cocoa Check</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a5b34"/>
+      <stop offset="1" stop-color="#5a2f17"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 2l6.2 5.3 8.1-.9 2.9 7.6 7.5 3.2-.9 8.1L61 32l-5.3 6.2.9 8.1-7.6 2.9-3.2 7.5-8.1-.9L32 61l-6.2-5.3-8.1.9-2.9-7.6-7.5-3.2.9-8.1L3 32l5.3-6.2-.9-8.1 7.6-2.9 3.2-7.5 8.1.9z" fill="url(#g)" stroke="#f3c969" stroke-width="2"/>
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#f3c969" stroke-width="1.5" stroke-dasharray="2 2.5"/>
+  <path d="M22.5 32.5l6.5 6.5 13-14" fill="none" stroke="#fff4d6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

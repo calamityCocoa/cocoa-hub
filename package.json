@@ -1,0 +1,6 @@
+{
+  "name": "cocoa-hub",
+  "private": true,
+  "description": "Cocoa's Switch 2 Hub",
+  "engines": { "node": "22.x" }
+}

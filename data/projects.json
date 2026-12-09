@@ -1,0 +1,6 @@
+[
+ {"id": "droplet-console-flow", "name": "Droplet · Console Flow", "gitlab": "seighttt/droplet", "branch": "console-flow",
+  "url": "https://gitlab.com/seighttt/droplet/-/tree/console-flow",
+  "summary": "Loader for kaiHEN that brings online play to a real, homebrew-enabled Switch 2. Needs the Okaihen fork. On the console: press R on a game in nup-loader, choose Dowse, enter the server's spout address and check the watermark.",
+  "status": "Testing: builds aren't distributed yet. DRM checks are planned so it can't be used for piracy."}
+]
