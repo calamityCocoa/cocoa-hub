@@ -88,13 +88,13 @@
      "name": "yukata_rosalina_boo.zip",
      "size": 991738,
      "url": "https://gamebanana.com/dl/1898598",
-     "note": ""
+     "note": "Boo version"
     },
     {
      "name": "yukata_rosalina_luma.zip",
      "size": 998126,
      "url": "https://gamebanana.com/dl/1898601",
-     "note": ""
+     "note": "Luma version"
     }
    ],
    "recipe": {
@@ -103,13 +103,13 @@
       "file": "yukata_rosalina_luma.zip",
       "url": "https://gamebanana.com/dl/1898601",
       "sha256": "d11b5676728bb6e82b68e5d9516a2c8665915994781b1c4abb559c9ae0133d43",
-      "label": "Luma version (the one Cocoa tested)"
+      "label": "Yukata Rosalina, Luma version"
      },
      {
       "file": "yukata_rosalina_boo.zip",
       "url": "https://gamebanana.com/dl/1898598",
       "sha256": "c29848a2852e0777180964c3921308d2084aa6ad9f13bc17ee0d26b8376e6dae",
-      "label": "Boo version"
+      "label": "Yukata Rosalina, Boo version"
      }
     ],
     "one_of": true,
@@ -175,16 +175,16 @@
      "name": "yukata_rosalina_boo.zip",
      "size": 991738,
      "url": "https://gamebanana.com/dl/1898598",
-     "note": ""
+     "note": "Boo version"
     },
     {
      "name": "yukata_rosalina_luma.zip",
      "size": 998126,
      "url": "https://gamebanana.com/dl/1898601",
-     "note": ""
+     "note": "Luma version"
     }
    ],
-   "recipe_blocked": "Building the extra slot uses LUCAITA80's Extra Driver Slots tool, and the portraits are renders of Sombra395's model. Both are licensed CC BY-NC-ND, so the patcher can offer this once both creators agree. Until then, the Yukata Rosalina recipe gives you the costume over Aero."
+   "recipe_blocked": "The patcher can't build this slot yet. It uses LUCAITA80's Extra Driver Slots tool, and the portraits are renders of Sombra395's model. Both are licensed CC BY-NC-ND, so the slot will come to the patcher once both creators agree."
   },
   {
    "id": "diddy-kong",

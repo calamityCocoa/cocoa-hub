@@ -166,8 +166,11 @@ function img(m, cls) {
 }
 function roster() {
   const r = $('roster'); r.replaceChildren();
-  const mods = [...cat.mods].sort((a, b) => ORDER[verdict(a)] - ORDER[verdict(b)]);
-  if (!chosen) chosen = mods[0]?.id;
+  // the public site lists only mods with the seal; on this computer every mod shows, so its points can be ticked
+  const mods = [...cat.mods].filter(m => canEdit || verdict(m) === 'passed').sort((a, b) => ORDER[verdict(a)] - ORDER[verdict(b)]);
+  if (!mods.some(m => m.id === chosen)) chosen = mods[0]?.id;
+  r.hidden = !mods.length;
+  if (!mods.length) { $('detail').replaceChildren(el('p', 'No mod has the seal yet. Check back soon.')); return; }
   mods.forEach(m => {
     const v = verdict(m);
     const b = el('button', null, 'tile ' + v);
@@ -232,6 +235,7 @@ function detail() {
     p.append(a); more.append(p);
     more.append(el('p', "Download it above, then the patcher applies everything Cocoa changed to make it work on a console.", 'small'));
   }
+  else if (m.recipe_blocked) more.append(el('p', m.recipe_blocked, 'small mt'));
   if (m.source) { const p = el('p', null, 'small mt'); p.append(link('Mod page and screenshots', m.source)); more.append(p); }
   if (canEdit) more.append(el('p', 'On this computer you can click a point to change it: ✓, then ✗, then not checked.', 'small mt'));
   d.append(shot, body, more);

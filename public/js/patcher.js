@@ -91,9 +91,12 @@ async function pickGame(f) {
 }
 
 // ---------------------------------------------------------------- page
+let criteria = [];
+// only mods with every Cocoa Check point are offered
+const sealed = m => criteria.length > 0 && criteria.every(c => (m.checks || {})[c.key] === true);
 function picks() {
   const box = $('picks'); box.replaceChildren();
-  const list = mods.filter(m => m.recipe || m.recipe_blocked);
+  const list = mods.filter(m => sealed(m) && (m.recipe || m.recipe_blocked));
   const card = (id, build) => {
     const b = el('button', null, 'pick' + (id === 'other' ? ' other' : ''));
     b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(mode === id));
@@ -299,9 +302,10 @@ $('setname').addEventListener('input', () => { nameTouched = true; output(); });
 $('download').addEventListener('click', download);
 
 fetch('/data/catalog.json').then(r => r.json()).then(c => {
-  mods = c.mods;
+  mods = c.mods; criteria = c.criteria;
   const want = new URLSearchParams(location.search).get('mod');
-  mode = mods.some(m => m.id === want && (m.recipe || m.recipe_blocked)) ? want : (mods.find(m => m.recipe)?.id || 'other');
+  const ok = m => sealed(m) && (m.recipe || m.recipe_blocked);
+  mode = mods.some(m => m.id === want && ok(m)) ? want : (mods.find(m => ok(m) && m.recipe)?.id || 'other');
   render();
 }).catch(() => { mode = 'other'; render(); });
 }
