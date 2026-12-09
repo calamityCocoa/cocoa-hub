@@ -96,7 +96,48 @@
      "url": "https://gamebanana.com/dl/1898601",
      "note": ""
     }
-   ]
+   ],
+   "recipe": {
+    "sources": [
+     {
+      "file": "yukata_rosalina_luma.zip",
+      "url": "https://gamebanana.com/dl/1898601",
+      "sha256": "d11b5676728bb6e82b68e5d9516a2c8665915994781b1c4abb559c9ae0133d43",
+      "label": "Luma version (the one Cocoa tested)"
+     },
+     {
+      "file": "yukata_rosalina_boo.zip",
+      "url": "https://gamebanana.com/dl/1898598",
+      "sha256": "c29848a2852e0777180964c3921308d2084aa6ad9f13bc17ee0d26b8376e6dae",
+      "label": "Boo version"
+     }
+    ],
+    "one_of": true,
+    "set_name": "YukataRosalina",
+    "drop": [
+     "Mals/"
+    ],
+    "names": [
+     [
+      "USen",
+      "Driver.msbt",
+      "Driver_RosettaOffroad_00",
+      "Yukata"
+     ],
+     [
+      "EUen",
+      "Driver.msbt",
+      "Driver_RosettaOffroad_00",
+      "Yukata"
+     ]
+    ],
+    "size_table": true,
+    "adjustments": [
+     "The mod's English text file has broken tags: it's left out and only the costume name is set, to Yukata, like the official costumes",
+     "Size-table entries raised for the bigger model and textures",
+     "Folders laid out for nx2-flow"
+    ]
+   }
   },
   {
    "id": "yukata-slot",
@@ -142,7 +183,8 @@
      "url": "https://gamebanana.com/dl/1898601",
      "note": ""
     }
-   ]
+   ],
+   "recipe_blocked": "Building the extra slot uses LUCAITA80's Extra Driver Slots tool, and the portraits are renders of Sombra395's model. Both are licensed CC BY-NC-ND, so the patcher can offer this once both creators agree. Until then, the Yukata Rosalina recipe gives you the costume over Aero."
   },
   {
    "id": "diddy-kong",
@@ -194,7 +236,137 @@
      "url": "https://gamebanana.com/dl/1879876",
      "note": "Has both Diddy Kong and Dixie Kong names."
     }
-   ]
+   ],
+   "recipe": {
+    "sources": [
+     {
+      "file": "diddykongmodv2_bc47a.zip",
+      "url": "https://gamebanana.com/dl/1880179",
+      "sha256": "f584e183d142cd237ff391d9d0575db0640d324f1a4f21f6cb190f041981aa99",
+      "label": "Diddy Kong v2"
+     }
+    ],
+    "set_name": "DiddyKong",
+    "drop": [
+     "Mals/"
+    ],
+    "names": [
+     [
+      "CNzh",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "迪迪刚"
+     ],
+     [
+      "EUde",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "Diddy Kong"
+     ],
+     [
+      "EUen",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "Diddy Kong"
+     ],
+     [
+      "EUes",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "Diddy Kong"
+     ],
+     [
+      "EUfr",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "Diddy Kong"
+     ],
+     [
+      "EUit",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "Diddy Kong"
+     ],
+     [
+      "EUnl",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "Diddy Kong"
+     ],
+     [
+      "EUpl",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "Diddy Kong"
+     ],
+     [
+      "EUpt",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "Diddy Kong"
+     ],
+     [
+      "EUru",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "Дидди Конг"
+     ],
+     [
+      "JPja",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "ディディーコング"
+     ],
+     [
+      "KRko",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "디디콩"
+     ],
+     [
+      "THth",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "ดิดดี้คอง"
+     ],
+     [
+      "TWzh",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "狄狄剛"
+     ],
+     [
+      "USen",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "Diddy Kong"
+     ],
+     [
+      "USes",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "Diddy Kong"
+     ],
+     [
+      "USfr",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "Diddy Kong"
+     ],
+     [
+      "USpt",
+      "DriverCategoryName.msbt",
+      "Driver_Crab",
+      "Diddy Kong"
+     ]
+    ],
+    "size_table": true,
+    "adjustments": [
+     "Size-table entries raised so Diddy isn't invisible on a console (the model needs at least 1.5 times its size)",
+     "Sidestepper renamed Diddy Kong in all 18 languages, one name at a time, instead of replacing every text file",
+     "Folders laid out for nx2-flow"
+    ]
+   }
   },
   {
    "id": "fury-bowser",
@@ -240,7 +412,25 @@
      "url": "https://gamebanana.com/dl/1916452",
      "note": "Full Bowser Replacement"
     }
-   ]
+   ],
+   "recipe": {
+    "sources": [
+     {
+      "file": "fury_bowser_b9dd6.zip",
+      "url": "https://gamebanana.com/dl/1887814",
+      "sha256": "c94cdee6ec7a6e85f5ba63caa93c469302abb5266c4dcf16c72904833366b612",
+      "label": "Fury Bowser, main replacement"
+     }
+    ],
+    "set_name": "FuryBowser",
+    "drop": [],
+    "names": [],
+    "size_table": true,
+    "adjustments": [
+     "Folders laid out for nx2-flow, readme and mod-info left out",
+     "Size-table entries checked against your game"
+    ]
+   }
   },
   {
    "id": "wonder-bowser-jr",

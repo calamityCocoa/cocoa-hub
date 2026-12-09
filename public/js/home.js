@@ -152,6 +152,11 @@ function detail() {
     });
     more.append(dl);
   }
+  if (m.recipe) {
+    const p = el('p', null, 'mt'); const a = link("Patch it with Cocoa's fixes", '/patcher?mod=' + m.id, 'btn');
+    p.append(a); more.append(p);
+    more.append(el('p', "Download it above, then the patcher applies everything Cocoa changed to make it work on a console.", 'small'));
+  }
   if (m.source) { const p = el('p', null, 'small mt'); p.append(link('Mod page and screenshots', m.source)); more.append(p); }
   if (canEdit) more.append(el('p', 'On this computer you can click a point to change it: ✓, then ✗, then not checked.', 'small mt'));
   d.append(shot, body, more);

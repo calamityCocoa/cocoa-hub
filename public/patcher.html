@@ -22,35 +22,46 @@
 <main class="band">
   <div class="wrap">
     <h1>Mod patcher</h1>
-    <p class="lead">Drop Mario Kart World mods as zip, 7z or rar files, or as folders. The patcher finds the game files wherever they are inside, merges them into one nx2-flow mod set and gives you a zip to copy to your SD card. Nothing is uploaded: it all runs on this page.</p>
+    <p class="lead">Pick a mod, add the file you downloaded from GameBanana, and point to your copy of the game. You get the mod with Cocoa's fixes, ready for nx2-flow. It all runs on this page: nothing is uploaded.</p>
     <div class="pt">
-      <div class="pt-in">
-        <label class="drop" id="drop" for="pick">
-          <b>Drop mods here</b>
-          <span>or click to choose zip, 7z, rar or tar files</span>
-          <input type="file" id="pick" multiple accept=".zip,.7z,.rar,.tar,.gz,.tgz,application/zip">
-        </label>
-        <p class="small mute">Got a folder instead? <label class="linkish" for="pick-dir">Choose a folder</label><input type="file" id="pick-dir" webkitdirectory hidden></p>
-        <div id="sources"></div>
-        <div class="panel opts">
-          <label for="setname"><b>Mod set name</b></label>
-          <input id="setname" type="text" value="FuryBowser" spellcheck="false" autocomplete="off" maxlength="40">
-          <p class="small mute">Letters, numbers, - and _. You'll put this name in game.cfg.</p>
-          <label for="rstb"><b>Size table</b> <span class="mute">(optional)</span></label>
-          <input id="rstb" type="file" accept=".zs,.rsizetable">
-          <p class="small mute">Your game's <code>System/Resource/ResourceSizeTable.Product.180.Nin_Ounce_NVN2.rsizetable.zs</code>, from your own dump. With it, the patcher raises entries for models and textures bigger than the game expects, the most common reason a mod shows up invisible on a console. A mod that brings its own table is used instead.</p>
-        </div>
-      </div>
+      <ol class="flow">
+        <li>
+          <h2>Pick the mod</h2>
+          <div class="picks" id="picks" role="radiogroup" aria-label="Mod"></div>
+          <p class="blocked" id="blocked" hidden></p>
+        </li>
+        <li id="step-get">
+          <h2>Add its download</h2>
+          <div id="get"></div>
+          <label class="drop" id="drop" for="pick">
+            <b>Drop the download here</b>
+            <span>or click to choose it: zip, 7z, rar or tar</span>
+            <input type="file" id="pick" multiple accept=".zip,.7z,.rar,.tar,.gz,.tgz,application/zip">
+          </label>
+          <p class="small mute">Unpacked it already? <label class="linkish" for="pick-dir">Choose the folder</label><input type="file" id="pick-dir" webkitdirectory hidden></p>
+          <div id="sources"></div>
+        </li>
+        <li id="step-game">
+          <h2>Point to your game</h2>
+          <p>Choose your Mario Kart World package: <code>Mario Kart World [0400C3F00006E000].nup</code>, in the <code>games</code> folder of your SD card. The patcher reads only the few files it needs from it, such as the size table and the original names, so this site never has to host any game files.</p>
+          <label class="pickgame" for="game"><span class="btn quiet">Choose the game file</span><input type="file" id="game" accept=".nup,.zs,.rsizetable"></label>
+          <p class="small" id="game-state">No game chosen yet.</p>
+          <p class="small mute">For other mods a size table on its own works too: <code>System/Resource/ResourceSizeTable.Product.180.Nin_Ounce_NVN2.rsizetable.zs</code>.</p>
+        </li>
+      </ol>
       <aside class="pt-out" aria-live="polite">
         <div class="panel">
-          <p class="example" id="example">Example: this is what the patcher shows for the Fury Bowser mod. Drop your own mod to start.</p>
-          <h2 id="out-title">FuryBowser</h2>
-          <p class="small mute" id="out-sum">12 files</p>
+          <h2 id="out-title">Mod set</h2>
+          <p class="small mute" id="out-sum"></p>
+          <h3 class="sm" id="adj-head">Cocoa's fixes</h3>
+          <ul class="adjust" id="adjust"></ul>
           <div class="tree" id="out-tree"></div>
           <ul class="cover" id="cover"></ul>
           <ul class="notes-list" id="notes"></ul>
-          <button class="btn" id="download" type="button" disabled>Download the mod set</button>
-          <p class="small mute" id="out-hint">Unzip it at the root of your SD card, or upload the nx2-flow folder over FTP, then set <code id="cfg-line">modset=FuryBowser</code> in game.cfg.</p>
+          <label for="setname" class="small"><b>Mod set name</b></label>
+          <input id="setname" class="setname" type="text" value="MyMod" spellcheck="false" autocomplete="off" maxlength="40">
+          <button class="btn" id="download" type="button" disabled>Download</button>
+          <p class="small mute" id="out-hint">Unzip it at the root of your SD card, or upload the nx2-flow folder over FTP, then set <code id="cfg-line">modset=MyMod</code> in game.cfg.</p>
         </div>
       </aside>
     </div>
@@ -65,6 +76,7 @@
 <script src="/vendor/fflate.js"></script>
 <script src="/vendor/fzstd.js"></script>
 <script src="/js/patcher-core.js"></script>
+<script src="/js/game-core.js"></script>
 <script src="/js/patcher.js"></script>
 </body>
 </html>

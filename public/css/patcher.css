@@ -31,3 +31,32 @@
 .busy{font-size:14px;color:var(--mute)}
 @media(max-width:900px){.pt{grid-template-columns:minmax(0,1fr)}.pt-out{position:static}}
 @media(max-width:480px){.cover{grid-template-columns:minmax(0,1fr)}}
+.flow{list-style:none;counter-reset:step;padding:0;margin:0;display:grid;gap:28px}
+.flow>li{counter-increment:step;position:relative;padding-left:52px}
+.flow>li::before{content:counter(step);position:absolute;left:0;top:-4px;width:38px;height:38px;border-radius:50%;background:var(--cocoa);color:var(--on-cocoa);display:grid;place-items:center;font-weight:850;font-style:italic;font-stretch:125%;font-size:20px}
+.flow>li.done::before{background:var(--green);content:'✓'}
+.flow h2{font-size:24px;margin:0 0 10px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.pick{position:relative;border:3px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column}
+.pick img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#2b170d}
+.pick img.portrait{object-fit:contain;background:radial-gradient(circle at 50% 70%,#7b4a8f,#2b170d 72%)}
+.pick span{padding:6px 8px;font-size:14px;font-weight:700;line-height:1.25}
+.pick small{display:block;font-weight:400;color:var(--mute)}
+.pick[aria-checked=true]{border-color:var(--red)}
+.pick.other{justify-content:center;align-items:center;min-height:120px;text-align:center}
+.pick.other b{font-size:30px;line-height:1;color:var(--red)}
+.blocked{margin-top:12px;padding:10px 12px;border-left:4px solid #d99a00;background:var(--panel);font-size:15px}
+.getlist{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.getlist li{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.getlist .have{border-color:var(--green)}
+.getlist .state{font-size:14px;color:var(--mute)}
+.getlist .have .state{color:var(--green);font-weight:700}
+.getlist a{font-weight:700}
+.pickgame input{position:absolute;width:1px;height:1px;opacity:0}
+.pickgame .btn{cursor:pointer}
+#game-state.ok{color:var(--green);font-weight:700}
+#game-state.bad{color:var(--red);font-weight:700}
+h3.sm{font-size:16px;margin:14px 0 6px;font-style:normal;font-stretch:100%}
+.adjust{margin:0 0 12px;padding-left:1.2em;font-size:15px}
+.adjust li{margin:4px 0}
+.setname{display:block;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;max-width:22em;margin:4px 0 12px}

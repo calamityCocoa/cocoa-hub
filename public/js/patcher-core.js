@@ -126,11 +126,30 @@ function neededSize(rel, size) {
   return null;
 }
 
+// with the player's game: the hub manager's rule. Compare with the stock file the mod replaces;
+// a model also gets at least 1.5x its size (a mod's model can be far more complex than the one it replaces).
+function neededWithStock(rel, size, stockEntry, stockRaw) {
+  const key = rel.replace(/\.zs$/, '');
+  if (key.endsWith('.bntx')) return Math.ceil((size + 8200) / 128) * 128;
+  if (stockEntry != null && stockRaw != null) {
+    let need = size + Math.max(stockEntry - stockRaw, 0);
+    if (key.endsWith('.bfres')) need = Math.max(need, size + Math.floor(size / 2));
+    return need;
+  }
+  if (key.endsWith('.bfres')) return size + Math.max(Math.floor(size / 4), 0x20000);
+  return null;
+}
+
+function rstbGet(tbl, key) {
+  const named = tbl.names.get(key);
+  return named ? named.value : tbl.sizes.get(crc32(key)) ?? null;
+}
+
 function rstbRaise(tbl, files) {
   const changed = [];
   for (const f of files) {
     if (f.rel === RSTB || f.rawSize == null) continue;
-    const need = neededSize(f.rel, f.rawSize);
+    const need = f.need !== undefined ? f.need : neededSize(f.rel, f.rawSize);
     if (need == null) continue;
     const key = f.rel.replace(/\.zs$/, '');
     const named = tbl.names.get(key);
@@ -257,6 +276,6 @@ function readme(setName, summary) {
 }
 
 const api = { TITLE, TOP, RSTB, locate, analyze, describe, merge, outputPaths, readme, cleanName, driverName, isZstd,
-  zstdContentSize, zstdStore, crc32, rstbParse, rstbRaise, rstbBuild, neededSize, rawSizeOf };
+  zstdContentSize, zstdStore, crc32, rstbParse, rstbRaise, rstbBuild, rstbGet, neededSize, neededWithStock, rawSizeOf };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PatcherCore = api;
 })(typeof self !== 'undefined' ? self : this);
