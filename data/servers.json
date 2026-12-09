@@ -1,5 +1,7 @@
 [
- {"id": "raiders", "name": "Raiders", "software": "Reservoir (Droplet)", "site": "https://raiders.summitrays.org/",
-  "stats_url": "https://raiders.summitrays.org/api/stats", "host": "raiders.summitrays.org",
-  "note": "Community Droplet server. Mario Kart World, Mario Tennis Fever, Orbitals and Splatoon Raiders."}
+ {"id": "raiders", "name": "Raiders", "stats_url": "https://raiders.summitrays.org/api/stats", "host": "raiders.summitrays.org",
+  "site": "https://raiders.summitrays.org/", "run_by": "summitrays.org", "software": "Reservoir, from the Droplet project",
+  "software_url": "https://gitlab.com/seighttt/droplet",
+  "note": "A test server for Droplet. Hosts Mario Kart World, Mario Tennis Fever, Orbitals and Splatoon Raiders.",
+  "ca_url": "https://raiders.summitrays.org/ca.der"}
 ]

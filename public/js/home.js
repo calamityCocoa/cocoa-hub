@@ -24,10 +24,93 @@ function drawGrid(size, racers) {
     g.append(d);
   }
 }
+// copy buttons: address, watermark
+let toastTimer;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1800); }
+function copyRow(label, value, display) {
+  const row = el('div', null, 'copy');
+  const code = el('code', display || value);
+  const b = el('button', 'Copy', 'copy-btn'); b.type = 'button';
+  b.setAttribute('aria-label', 'Copy ' + label);
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(value); toast(label + ' copied'); }
+    catch (e) { toast('Select the text to copy it'); }
+  });
+  row.append(code, b);
+  return row;
+}
+function serverCard(s) {
+  const st = s.stats || {};
+  const c = el('article', null, 'server');
+  const head = el('div', null, 'server-head');
+  const h = el('h3'); h.append(el('span', null, 'dot ' + (s.ok ? 'up' : 'down')), document.createTextNode(s.name));
+  const by = el('p', null, 'mute small');
+  by.append(document.createTextNode(`Run by ${s.run_by}. Software: `), link(s.software, s.software_url), document.createTextNode('.'));
+  head.append(h, by, el('p', s.ok ? `Up for ${ago(st.uptime)}, ${st.counts?.online ?? 0} online now.` : `Not answering right now.`, 'small'));
+  const info = el('div', null, 'server-info');
+  info.append(head, el('p', s.note));
+  (st.announcements || []).forEach(a => {
+    const p = el('p', null, 'announce');
+    (a.parts || []).forEach(part => p.append(part.link ? link(part.link, part.link) : document.createTextNode(part.text || '')));
+    info.append(p);
+  });
+  const wrap = el('div', null, 'scroll');
+  const t = el('table'); const thead = el('thead'), hr = el('tr');
+  [['Game', ''], ['Online', 'n'], ['Looking', 'n'], ['Rooms', 'n'], ['Room size', 'n']].forEach(([x, k]) => hr.append(el('th', x, k)));
+  thead.append(hr); const tb = el('tbody');
+  (st.games || []).forEach(g => {
+    const tr = el('tr');
+    tr.append(el('td', g.name + (g.enabled ? '' : ' (closed)')));
+    [g.online, g.searching, g.rooms, g.room_size].forEach(v => tr.append(el('td', v ?? 0, 'n')));
+    tb.append(tr);
+  });
+  t.append(thead, tb); wrap.append(t); info.append(wrap);
+  info.append(link('Open the server\'s status page', s.site, 'small'));
+
+  // join: console or PC
+  const join = el('div', null, 'join');
+  join.append(el('h4', 'Join this server'));
+  const tabs = el('div', null, 'tabs'); tabs.setAttribute('role', 'tablist');
+  const panes = {};
+  const addr = st.spout_port ? `${s.host}:${st.spout_port}` : s.host;
+  const pc = st.game_port ? `${s.host}:${st.game_port}` : s.host;
+  const wm = st.ca_sha256 || '';
+  const steps = {
+    console: () => {
+      const ol = el('ol', null, 'steps');
+      ol.append(el('li', 'In nup-loader, highlight Mario Kart World and press R.'));
+      const li2 = el('li', 'Choose Dowse and enter this address:'); li2.append(copyRow('Address', addr)); ol.append(li2);
+      if (wm) { const li3 = el('li', 'Check that the watermark on screen matches this, then connect:'); li3.append(copyRow('Watermark', wm, wm.match(/.{1,4}/g).join(' '))); ol.append(li3); }
+      return ol;
+    },
+    pc: () => {
+      const ol = el('ol', null, 'steps');
+      ol.append(el('li', 'In Droplet, open Configure, then System, then Network, and turn online play on.'));
+      const li2 = el('li', 'Enter the server:'); li2.append(copyRow('Server', pc)); ol.append(li2);
+      const li3 = el('li', 'Pick the server\'s certificate: '); li3.append(link('download ca.der', s.ca_url)); ol.append(li3);
+      return ol;
+    }
+  };
+  ['console', 'pc'].forEach((k, i) => {
+    const b = el('button', k === 'console' ? 'Switch 2' : 'PC (Droplet)', 'tab'); b.type = 'button';
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === 0)); b.id = `tab-${s.id}-${k}`;
+    const pane = el('div', null, 'pane'); pane.setAttribute('role', 'tabpanel'); pane.setAttribute('aria-labelledby', b.id);
+    pane.append(steps[k]()); pane.hidden = i !== 0; panes[k] = pane;
+    b.addEventListener('click', () => {
+      tabs.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+      Object.entries(panes).forEach(([kk, p]) => { p.hidden = kk !== k; });
+    });
+    tabs.append(b);
+  });
+  join.append(tabs, panes.console, panes.pc);
+  c.append(info, join);
+  return c;
+}
+let lastServers = "";
 async function live() {
   let list;
   try { list = await (await fetch('/api/servers', { cache: 'no-store' })).json(); }
-  catch (e) { $('f-status').textContent = "Can't reach the hub's server feed right now. It retries every 15 seconds."; return; }
+  catch (e) { $('f-status').textContent = "Can't reach the server feed right now. It retries every 15 seconds."; return; }
   const s = list[0];
   if (!s) return;
   const st = s.stats || { counts: {}, players: [], games: [] };
@@ -37,31 +120,23 @@ async function live() {
   $('f-all').textContent = st.counts?.online ?? 0;
   $('f-dot').className = 'dot ' + (s.ok ? 'up' : 'down');
   $('f-status').textContent = s.ok
-    ? `Raiders is up, running for ${ago(st.uptime)}. Updated ${new Date(s.checked * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}.`
-    : `Raiders isn't answering right now (${s.error || 'no reply'}).`;
+    ? `Raiders is up. Updated ${new Date(s.checked * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.`
+    : `Raiders isn't answering right now.`;
   const racers = (st.players || []).filter(p => /mario kart/i.test(p.game || '') && (p.online || p.searching))
     .sort((a, b) => (a.searching ? 1 : 0) - (b.searching ? 1 : 0));
   const size = mk.room_size || 24;
   drawGrid(size, racers);
   $('grid-caption').textContent = racers.length
     ? `${racers.length} of ${size} places filled by players on Raiders right now.`
-    : `A Mario Kart World room holds ${size} racers. Nobody's on the grid right now: evenings are busiest.`;
-  const ann = $('announce'); ann.replaceChildren();
-  (st.announcements || []).forEach(a => {
-    const p = el('p', null, 'm0');
-    (a.parts || []).forEach(part => p.append(part.link ? link(part.link, part.link) : document.createTextNode(part.text || '')));
-    ann.append(p);
-  });
-  ann.hidden = !ann.childNodes.length;
-  if (st.spout_port) $('srv-addr').textContent = `${s.host}:${st.spout_port}`;
-  if (st.ca_sha256) $('srv-wm').textContent = st.ca_sha256.match(/.{1,4}/g).join(' ');
-  const tb = $('games').tBodies[0]; tb.replaceChildren();
-  (st.games || []).forEach(g => {
-    const tr = el('tr');
-    tr.append(el('td', g.name + (g.enabled ? '' : ' (closed)')));
-    [g.online, g.searching, g.rooms, g.room_size].forEach(v => tr.append(el('td', v ?? 0, 'n')));
-    tb.append(tr);
-  });
+    : `A room holds ${size} racers. Nobody's on the grid right now: evenings are busiest.`;
+  // rebuild the server cards only when something changed, so a half-typed copy or an open tab isn't reset
+  const sig = JSON.stringify(list.map(x => [x.ok, x.stats?.counts, x.stats?.games, x.stats?.announcements, x.stats?.ca_sha256]));
+  if (sig !== lastServers) {
+    lastServers = sig;
+    const box = $('server-list'), keep = box.querySelector('.tab[aria-selected=true]')?.id;
+    box.replaceChildren(...list.map(serverCard));
+    if (keep) document.getElementById(keep)?.click();
+  }
 }
 async function project() {
   let list;
