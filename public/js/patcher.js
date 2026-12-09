@@ -233,11 +233,11 @@ function show(files, notes, clashes, table, raised = [], setName = '', waitGame 
   const info = P.describe(files.filter(f => !(f.from === 'Cocoa names')));
   const all = [...info.notes.filter(n => !(recipe() && /whole text/.test(n.text))), ...notes];
   const bytes = files.reduce((n, f) => n + f.data.length, 0);
-  const extra = table && !files.some(f => f.rel === P.RSTB) ? 1 : 0;
+  const extra = raised.length && !files.some(f => f.rel === P.RSTB) ? 1 : 0;
   $('out-sum').textContent = files.length ? `${files.length + extra} files, ${mb(bytes)}` : '';
   const dirs = new Map();
   files.forEach(f => { const d = f.rel.split('/').slice(0, -1).join('/'); dirs.set(d, (dirs.get(d) || 0) + 1); });
-  if (table && !files.some(f => f.rel === P.RSTB)) dirs.set('System/Resource', (dirs.get('System/Resource') || 0) + 1);
+  if (raised.length && !files.some(f => f.rel === P.RSTB)) dirs.set('System/Resource', (dirs.get('System/Resource') || 0) + 1);
   const lines = ['nx2-flow/', `  ${P.TITLE}/`, '    modsets/', `      ${setName}/`];
   [...dirs.entries()].sort().forEach(([d, n]) => lines.push(`        ${d}/  ${n} file${n > 1 ? 's' : ''}`));
   $('out-tree').textContent = files.length ? lines.join('\n') : recipe() ? 'Waiting for the download.' : 'Drop a mod to start.';
